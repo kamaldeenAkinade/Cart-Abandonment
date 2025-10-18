@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart Abandonment Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Header Section -->
+        <header class="dashboard-header">
+            <h1>Cart Abandonment Dashboard</h1>
+            <div class="header-controls">
+                <div class="search-container">
+                    <input type="search" id="searchInput" placeholder="Search customers...">
+                </div>
+                <div class="filter-container">
+                    <select id="statusFilter">
+                        <option value="all">All Statuses</option>
+                        <option value="pending">Email Pending</option>
+                        <option value="sent">Email Sent</option>
+                        <option value="recovered">Cart Recovered</option>
+                    </select>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Stats -->
+        <div class="dashboard-stats">
+            <div class="stat-card">
+                <h3>Total Abandoned Carts</h3>
+                <p class="stat-number">247</p>
+            </div>
+            <div class="stat-card">
+                <h3>Recovery Rate</h3>
+                <p class="stat-number">32%</p>
+            </div>
+            <div class="stat-card">
+                <h3>Pending Recovery</h3>
+                <p class="stat-number">168</p>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <main class="dashboard-content">
+            <!-- Desktop Table View -->
+            <div class="table-view">
+                <table class="cart-table">
+                    <thead>
+                        <tr>
+                            <th>Customer Name</th>
+                            <th>Products in Cart</th>
+                            <th>Total Value</th>
+                            <th>Abandoned Date</th>
+                            <th>Email Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Row 1 -->
+                        <tr>
+                            <td class="customer-info">
+                                <div class="customer-name">John Doe</div>
+                                <div class="customer-email">john.doe@email.com</div>
+                            </td>
+                            <td class="cart-items">
+                                <div class="product-list">
+                                    <span class="product">Nike Air Max (2)</span>
+                                    <span class="product">Sport Socks</span>
+                                </div>
+                            </td>
+                            <td>$249.98</td>
+                            <td>Oct 14, 2025</td>
+                            <td><span class="status pending">Pending</span></td>
+                            <td>
+                                <button class="action-btn send-email">Send Email</button>
+                            </td>
+                        </tr>
+                        <!-- Row 2 -->
+                        <tr>
+                            <td class="customer-info">
+                                <div class="customer-name">Sarah Smith</div>
+                                <div class="customer-email">sarah.s@email.com</div>
+                            </td>
+                            <td class="cart-items">
+                                <div class="product-list">
+                                    <span class="product">Yoga Mat</span>
+                                    <span class="product">Resistance Bands Set</span>
+                                </div>
+                            </td>
+                            <td>$89.97</td>
+                            <td>Oct 13, 2025</td>
+                            <td><span class="status sent">Email Sent</span></td>
+                            <td>
+                                <button class="action-btn view-details">View Details</button>
+                            </td>
+                        </tr>
+                        <!-- Row 3 -->
+                        <tr>
+                            <td class="customer-info">
+                                <div class="customer-name">Mike Johnson</div>
+                                <div class="customer-email">mike.j@email.com</div>
+                            </td>
+                            <td class="cart-items">
+                                <div class="product-list">
+                                    <span class="product">Running Shoes</span>
+                                    <span class="product">Water Bottle</span>
+                                    <span class="product">Fitness Tracker</span>
+                                </div>
+                            </td>
+                            <td>$399.97</td>
+                            <td>Oct 12, 2025</td>
+                            <td><span class="status recovered">Recovered</span></td>
+                            <td>
+                                <button class="action-btn view-details">View Details</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Mobile Card View -->
+            <div class="card-view">
+                <!-- Card 1 -->
+                <article class="cart-card">
+                    <div class="card-header">
+                        <div class="customer-info">
+                            <h2 class="customer-name">John Doe</h2>
+                            <p class="customer-email">john.doe@email.com</p>
+                        </div>
+                        <span class="status pending">Pending</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="cart-details">
+                            <div class="detail-group">
+                                <h3>Products</h3>
+                                <div class="product-list">
+                                    <span class="product">Nike Air Max (2)</span>
+                                    <span class="product">Sport Socks</span>
+                                </div>
+                            </div>
+                            <div class="detail-group">
+                                <h3>Total Value</h3>
+                                <p class="cart-value">$249.98</p>
+                            </div>
+                            <div class="detail-group">
+                                <h3>Abandoned Date</h3>
+                                <p>Oct 14, 2025</p>
+                            </div>
+                            <div class="detail-group">
+                                <button class="action-btn send-email">Send Email</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 2 -->
+                <article class="cart-card">
+                    <div class="card-header">
+                        <div class="customer-info">
+                            <h2 class="customer-name">Sarah Smith</h2>
+                            <p class="customer-email">sarah.s@email.com</p>
+                        </div>
+                        <span class="status sent">Email Sent</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="cart-details">
+                            <div class="detail-group">
+                                <h3>Products</h3>
+                                <div class="product-list">
+                                    <span class="product">Yoga Mat</span>
+                                    <span class="product">Resistance Bands Set</span>
+                                </div>
+                            </div>
+                            <div class="detail-group">
+                                <h3>Total Value</h3>
+                                <p class="cart-value">$89.97</p>
+                            </div>
+                            <div class="detail-group">
+                                <h3>Abandoned Date</h3>
+                                <p>Oct 13, 2025</p>
+                            </div>
+                            <div class="detail-group">
+                                <button class="action-btn view-details">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 3 -->
+                <article class="cart-card">
+                    <div class="card-header">
+                        <div class="customer-info">
+                            <h2 class="customer-name">Mike Johnson</h2>
+                            <p class="customer-email">mike.j@email.com</p>
+                        </div>
+                        <span class="status recovered">Recovered</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="cart-details">
+                            <div class="detail-group">
+                                <h3>Products</h3>
+                                <div class="product-list">
+                                    <span class="product">Running Shoes</span>
+                                    <span class="product">Water Bottle</span>
+                                    <span class="product">Fitness Tracker</span>
+                                </div>
+                            </div>
+                            <div class="detail-group">
+                                <h3>Total Value</h3>
+                                <p class="cart-value">$399.97</p>
+                            </div>
+                            <div class="detail-group">
+                                <h3>Abandoned Date</h3>
+                                <p>Oct 12, 2025</p>
+                            </div>
+                            <div class="detail-group">
+                                <button class="action-btn view-details">View Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </main>
+    </div>
+</body>
+</html>
